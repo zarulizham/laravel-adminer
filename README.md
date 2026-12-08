@@ -4,32 +4,18 @@ Light weight [Adminer](https://www.adminer.org) database management tool integra
 
 Various database support: MySQL, SQLite, PostgreSQL, Oracle, MS SQL, Firebird, SimpleDB, MongoDB, Elasticsearch, and etc.
 
-## v8.0 Update
+This is a fork of [onecentlin/laravel-adminer](https://github.com/onecentlin/laravel-adminer), published as `zarulzubir/laravel-adminer`. It bundles Adminer 5.0.4 with a dark theme and safety switches that block deleting data and destructive actions by default.
 
-- Adminer update to v5.0.x (namespace added)
+![Screenshot](https://raw.githubusercontent.com/zarulizham/laravel-adminer/master/screenshots/adminer-db-support.png "Adminer login")
 
-> Notice: if you are using plugins, please check namespace with `Adminer`.
+## v7.0.0 (this fork)
 
-## v7.2 Update
-
-- Laravel 12.x Compatibility
-- Adminer update to v4.17.1
-
-## v7.0 New Features
-
-- Laravel 11.x Compatibility
-- Adminer plugins support
-
-## v6.0 New Features
-
- Make life easier with minimized package setup =)
-
-- Enable laravel auto package discovery
-- New config setting: `middleware` (default value: `auth`)
-- Enable env variables to setup adminer config
-    - `ADMINER_ENABLED`
-    - `ADMINER_AUTO_LOGIN`
-    - `ADMINER_ROUTE_PREFIX`
+- Dark theme for every page: login card, fixed sidebar, sticky top bar, card tables, a one-row filter toolbar on Select data, and full-width Edit and Insert forms. Only wide tables scroll; the page itself does not.
+- Sidebar: a filter box for table names, table names open Select data (the icon opens the structure), and icon-only action buttons with tooltips.
+- Safety switches `disable_delete` and `disable_destructive`, both on by default. See [Safety switches](#safety-switches-disable_delete-and-disable_destructive).
+- The version badge shows the package version. The bundled Adminer version is in its tooltip.
+- `/adminer/` redirects to `/adminer`, so the theme also loads with a trailing slash.
+- No donation link in the logout message.
 
 ## Installation
 
@@ -51,6 +37,18 @@ Run:
 ```
 composer update zarulzubir/laravel-adminer
 ```
+
+### Switching from onecentlin/laravel-adminer
+
+The PHP namespace is still `Onecentlin\Adminer`, so your config, middleware and plugins keep working.
+
+```
+composer remove onecentlin/laravel-adminer
+composer require zarulzubir/laravel-adminer
+php artisan vendor:publish --provider="Onecentlin\Adminer\ServiceProvider" --force
+```
+
+`--force` replaces your published `config/adminer.php` and `public/adminer.css`. Back up any changes you made to them first. Deleting data is blocked after the switch; see [Safety switches](#safety-switches-disable_delete-and-disable_destructive) to allow it.
 
 ## Register package
 
@@ -75,7 +73,7 @@ This action will copy two files and one folder:
 
 - `config/adminer.php` - Adminer config file
 - `public/adminer.css` - Adminer theme file
-- `resources/plugins`  - Adminer plugins directory
+- `resources/adminer/plugins` - Adminer plugins directory
 
 ### config file: `config/adminer.php`
 
@@ -93,6 +91,8 @@ return [
 ];
 ```
 
+> <span style="color: #a00">ATTENTION: Please only enable autologin with authenticated protection.</span>
+
 ### Safety switches: `disable_delete` and `disable_destructive`
 
 Both are on by default. `disable_destructive` also blocks deletes, so allowing deletes needs both set to `false`:
@@ -109,11 +109,15 @@ Set only `ADMINER_DISABLE_DESTRUCTIVE=false` to allow Drop but keep deletes bloc
 
 Blocked requests get a 403 before Adminer runs, and the matching buttons are hidden. SQL is matched by keyword, so a comment or string that contains `DROP` or `DELETE` is refused too. Compressed imports and server-file imports are refused while either switch is on, because their contents can't be checked.
 
-> <span style="color: #a00">ATTENSION: Please only enable autologin with authenticated protection.</span>
-
 ### theme file: `public/adminer.css`
 
-You may download `adminer.css` from [Adminer](https://www.adminer.org) or create custom style, and place it into `public` folder.
+The package ships a dark theme as `public/adminer.css`. After you update the package, publish it again with `--force` to get theme changes:
+
+```
+php artisan vendor:publish --provider="Onecentlin\Adminer\ServiceProvider" --force
+```
+
+To use your own style instead, replace `public/adminer.css` with any Adminer theme from [Adminer](https://www.adminer.org).
 
 ## Setup Access Permission (Middleware)
 
@@ -182,6 +186,8 @@ return [
 ];
 ```
 
+> Notice: since Adminer 5, plugins must use the `Adminer` namespace.
+
 - [Adminer Plugins](https://www.adminer.org/en/plugins/)
 
 ## Access adminer
@@ -192,11 +198,38 @@ Open URL in web browser
 http://[your.domain.com]/adminer
 ```
 
-![Screenshot](https://raw.githubusercontent.com/onecentlin/laravel-adminer/master/screenshots/adminer-db-support.png "various database support")
+## Upstream history (onecentlin/laravel-adminer)
+
+These are the original package's versions, before this fork.
+
+### v8.0
+
+- Adminer update to v5.0.x (namespace added)
+
+### v7.2
+
+- Laravel 12.x Compatibility
+- Adminer update to v4.17.1
+
+### v7.0
+
+- Laravel 11.x Compatibility
+- Adminer plugins support
+
+### v6.0
+
+ Make life easier with minimized package setup =)
+
+- Enable laravel auto package discovery
+- New config setting: `middleware` (default value: `auth`)
+- Enable env variables to setup adminer config
+    - `ADMINER_ENABLED`
+    - `ADMINER_AUTO_LOGIN`
+    - `ADMINER_ROUTE_PREFIX`
 
 ## Remarks
 
 Due to function name conflicts of Laravel 5 and Adminer, adminer.php file
 functions `cookie()`, `redirect()` and `view()` are prefixed with `adm_` prefix.
 
-Inspired by [miroc](https://github.com/miroc/Laravel-Adminer)
+Original package by [Winnie Lin (onecentlin)](https://github.com/onecentlin/laravel-adminer). Inspired by [miroc](https://github.com/miroc/Laravel-Adminer).
