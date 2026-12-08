@@ -34,7 +34,7 @@ Various database support: MySQL, SQLite, PostgreSQL, Oracle, MS SQL, Firebird, S
 ## Installation
 
 ```
-composer require onecentlin/laravel-adminer
+composer require zarulzubir/laravel-adminer
 ```
 
 OR
@@ -43,13 +43,13 @@ Update `composer.json` in require section:
 
 ```json
 "require": {
-    "onecentlin/laravel-adminer": "^7.0"
+    "zarulzubir/laravel-adminer": "^7.0"
 },
 ```
 
 Run:
 ```
-composer update onecentlin/laravel-adminer
+composer update zarulzubir/laravel-adminer
 ```
 
 ## Register package
