@@ -87,9 +87,27 @@ return [
     'autologin' => env('ADMINER_AUTO_LOGIN', false),
     'route_prefix' => env('ADMINER_ROUTE_PREFIX', 'adminer'),
     'middleware' => 'auth',
+    'disable_delete' => env('ADMINER_DISABLE_DELETE', true),
+    'disable_destructive' => env('ADMINER_DISABLE_DESTRUCTIVE', true),
     'plugins' => [],
 ];
 ```
+
+### Safety switches: `disable_delete` and `disable_destructive`
+
+Both are on by default. `disable_destructive` also blocks deletes, so allowing deletes needs both set to `false`:
+
+```
+ADMINER_DISABLE_DELETE=false
+ADMINER_DISABLE_DESTRUCTIVE=false
+```
+
+Set only `ADMINER_DISABLE_DESTRUCTIVE=false` to allow Drop but keep deletes blocked.
+
+- `disable_delete` refuses deleting data: the Delete buttons, Truncate, and `DELETE` / `TRUNCATE` in SQL command or Import.
+- `disable_destructive` refuses everything above plus Drop (tables, views, databases, routines, users), removing columns in Alter table, Move tables, Copy with overwrite, and `DROP` in SQL command or Import.
+
+Blocked requests get a 403 before Adminer runs, and the matching buttons are hidden. SQL is matched by keyword, so a comment or string that contains `DROP` or `DELETE` is refused too. Compressed imports and server-file imports are refused while either switch is on, because their contents can't be checked.
 
 > <span style="color: #a00">ATTENSION: Please only enable autologin with authenticated protection.</span>
 

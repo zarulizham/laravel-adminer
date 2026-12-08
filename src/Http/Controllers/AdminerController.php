@@ -3,6 +3,7 @@
 namespace Onecentlin\Adminer\Http\Controllers;
 
 use Illuminate\Routing\Controller;
+use Onecentlin\Adminer\DestructiveGuard;
 
 class AdminerController extends Controller
 {
@@ -22,6 +23,21 @@ class AdminerController extends Controller
 
     public function index()
     {
+        // Adminer builds relative links (e.g. adminer.css), so a trailing slash breaks them
+        $request = request();
+        $pathInfo = $request->getPathInfo();
+        if ($request->isMethod('get') && $pathInfo !== '/' && substr($pathInfo, -1) === '/') {
+            $query = $request->getQueryString();
+
+            return redirect($request->getBaseUrl() . rtrim($pathInfo, '/') . ($query ? '?' . $query : ''));
+        }
+
+        // adminer.disable_delete / adminer.disable_destructive: refuse before Adminer runs
+        $reason = DestructiveGuard::fromConfig()->check($_GET, $_POST, $_FILES);
+        if ($reason !== null) {
+            abort(403, $reason);
+        }
+
         // Autologin
         $db_connection = config('database.default');
         if (!isset($_GET['db']) && config('adminer.autologin')) {
