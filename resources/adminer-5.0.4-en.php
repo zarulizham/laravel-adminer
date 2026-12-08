@@ -632,7 +632,7 @@ Result{var$num_rows;private$result,$offset=1;function
 __construct($H){$this->result=$H;}private
 function
 convert($J){foreach((array)$J
-as$y=>$X){if(is_a($X,'OCI-Lob'))$J[$y]=$X->load();}return$J;}function
+as$y=>$X){if(is_a($X,'OCILob')||is_a($X,'OCI-Lob'))$J[$y]=$X->load();}return$J;}function
 fetch_assoc(){return$this->convert(oci_fetch_assoc($this->result));}function
 fetch_row(){return$this->convert(oci_fetch_row($this->result));}function
 fetch_column($n){return(oci_fetch($this->result)?oci_result($this->result,$n+1):false);}function
