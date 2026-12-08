@@ -56,6 +56,59 @@ document.addEventListener('DOMContentLoaded', function () {
         });
         dbs.classList.add('dbs-grid');
     }
+
+    // Narrow screens: the theme turns #menu into a drawer opened by a
+    // hamburger. Not on the login page, where #menu is only the brand row.
+    var menu = document.getElementById('menu');
+    if (menu && !document.querySelector('input[name="auth[password]"]')) {
+        var toggle = document.createElement('button');
+        toggle.type = 'button';
+        toggle.id = 'menu-toggle';
+        toggle.setAttribute('aria-controls', 'menu');
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.setAttribute('aria-label', 'Menu');
+        var backdrop = document.createElement('div');
+        backdrop.id = 'menu-backdrop';
+        document.body.appendChild(backdrop);
+        document.body.appendChild(toggle);
+        document.body.classList.add('has-drawer');
+        menu.setAttribute('tabindex', '-1');
+
+        var setOpen = function (open) {
+            document.body.classList.toggle('menu-open', open);
+            toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+            if (open) {
+                menu.focus();
+            }
+        };
+        var close = function () {
+            setOpen(false);
+            toggle.focus();
+        };
+        toggle.addEventListener('click', function () {
+            setOpen(!document.body.classList.contains('menu-open'));
+        });
+        backdrop.addEventListener('click', close);
+        // Capture phase: Adminer's body onkeydown (bodyKeydown) stops propagation
+        document.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape' && document.body.classList.contains('menu-open')) {
+                close();
+            }
+        }, true);
+        if (window.matchMedia) {
+            var wide = window.matchMedia('(min-width: 881px)');
+            var onWide = function () {
+                if (wide.matches) {
+                    setOpen(false);
+                }
+            };
+            if (wide.addEventListener) {
+                wide.addEventListener('change', onWide);
+            } else if (wide.addListener) {
+                wide.addListener(onWide);
+            }
+        }
+    }
 });
 JS
         );
