@@ -5,12 +5,13 @@ function adminer_object() {
     include_once __DIR__ . '/sidebar-tables.php';
     include_once __DIR__ . '/safe-mode.php';
     include_once __DIR__ . '/version-badge.php';
+    include_once __DIR__ . '/oracle-foreign-keys.php';
 
     foreach (glob(resource_path('/adminer/plugins/*.php')) as $filename) {
         include_once $filename;
     }
 
-    $plugins = array(new AdminerSidebarTables());
+    $plugins = array(new AdminerSidebarTables(), new AdminerOracleForeignKeys());
 
     // Package version from Composer, e.g. v7.0.0. Without it Adminer's own version stays.
     if (class_exists(\Composer\InstalledVersions::class)) {
