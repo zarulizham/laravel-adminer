@@ -133,7 +133,8 @@ pre.jush, p > code.jush-sqlite, p > code[class^="jush"] {
   color: var(--ui-muted);
   font: 400 11px/1.5 var(--ui-mono);
 }
-#version { color: var(--ui-link); }
+/* Update link: the core is bundled, so it is upgraded with the package */
+#menu #version { display: none; }
 
 #menu p, #logins, #tables {
   margin: 0;
@@ -150,6 +151,15 @@ pre.jush, p > code.jush-sqlite, p > code[class^="jush"] {
   font-weight: 600;
 }
 #dbs select, #dbs input[name="db"] { flex: 1 1 140px; min-width: 0; width: auto; }
+/* resources/sidebar-tables.php wraps the labels and adds .dbs-grid */
+#dbs.dbs-grid {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 8px 10px;
+}
+#dbs.dbs-grid br { display: none; }
+#dbs.dbs-grid select, #dbs.dbs-grid input { width: 100%; }
+.dbs-label { white-space: nowrap; }
 
 /* Sidebar actions: a row of icon buttons. The label text stays in the DOM
    (font-size 0) and resources/sidebar-tables.php copies it to aria-label and
@@ -288,7 +298,13 @@ pre.jush, p > code.jush-sqlite, p > code[class^="jush"] {
   background: var(--ui-field) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236b7891' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") 9px center / 14px no-repeat;
   font-family: var(--ui-sans);
 }
-#menu .message, #menu .error { margin: 12px 16px; }
+/* Beat the "#menu p" rules (theme and Adminer core) so messages keep the icon gap */
+#menu .message, #menu .error {
+  margin: 12px 16px;
+  padding: 10px 14px 10px 40px;
+  border-bottom: 1px solid rgba(255, 122, 133, .35);
+}
+#menu .message { border-bottom-color: rgba(95, 212, 160, .35); }
 
 /* Top bar: breadcrumb + logout */
 #breadcrumb {

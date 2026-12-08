@@ -60,6 +60,10 @@ class AdminerController extends Controller
                 break;
         }
 
+        // Adminer reads its version through `global $ia`, but this include runs in
+        // method scope, so its own top-level `$ia = ...` never becomes global
+        $GLOBALS['ia'] = $this->version;
+
         include_once __DIR__ . '/../../../resources/plugin-loader.php';
         include_once __DIR__ . '/../../../resources/' . $this->adminer;
     }

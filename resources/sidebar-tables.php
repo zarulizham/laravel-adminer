@@ -28,6 +28,34 @@ document.addEventListener('DOMContentLoaded', function () {
             link.setAttribute('data-tip', label);
         }
     });
+
+    // DB / Schema pickers: Adminer prints the labels as loose text ("DB" span
+    // plus ": ", and a bare "Schema: "). Wrap each label in one span so the
+    // theme can lay the rows out as a label/control grid.
+    var dbs = document.getElementById('dbs');
+    if (dbs) {
+        var controls = dbs.querySelectorAll('select, input:not([type="hidden"]):not([type="submit"])');
+        Array.prototype.forEach.call(controls, function (control) {
+            var text = '';
+            var title = '';
+            var node = control.previousSibling;
+            while (node && (node.nodeType === 3 || (node.nodeType === 1 && node.tagName === 'SPAN'))) {
+                var previous = node.previousSibling;
+                text = node.textContent + text;
+                title = title || (node.nodeType === 1 ? node.title : '');
+                node.parentNode.removeChild(node);
+                node = previous;
+            }
+            var label = document.createElement('span');
+            label.className = 'dbs-label';
+            label.textContent = text.trim();
+            if (title) {
+                label.title = title;
+            }
+            dbs.insertBefore(label, control);
+        });
+        dbs.classList.add('dbs-grid');
+    }
 });
 JS
         );
